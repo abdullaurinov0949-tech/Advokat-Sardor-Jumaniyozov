@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Jumaniyozov Sardor | Advokat</title>
+  <!-- Font Awesome 6 (bepul) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ========== STYLE.CSS ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Poppins', Roboto, system-ui, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #0b0e14;
+      color: #eaeef2;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ranglar: qora (#0b0e14), to'q ko'k (#0a1a2f), jiddiy bronza/oltin (#b28a4b, #d4af37) */
+    .gold {
+      color: #d4af37;
+    }
+    .bronze {
+      color: #b28a4b;
+    }
+    .bg-deep-blue {
+      background-color: #0a1a2f;
+    }
+
+    /* ===== HEADER / HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(145deg, #0a1a2f 0%, #0b0e14 80%);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('images/sardor.jpg') no-repeat center center/cover;
+      opacity: 0.1;
+      filter: grayscale(0.8) brightness(0.6);
+      z-index: 0;
+      animation: slowZoom 24s infinite alternate ease-in-out;
+    }
+
+    @keyframes slowZoom {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.07); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 95%;
+      max-width: 1000px;
+      padding: 1.8rem 1.2rem;
+      background: rgba(10, 26, 47, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(180, 140, 80, 0.3);
+      border-radius: 32px;
+      margin: 1rem;
+      box-shadow: 0 30px 50px rgba(0,0,0,0.7);
+      animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 7vw, 4.2rem);
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+      line-height: 1.3;
+    }
+
+    .hero h1 span {
+      color: #d4af37;
+      border-bottom: 3px solid #b28a4b;
+      padding-bottom: 5px;
+      display: inline-block;
+    }
+
+    .hero .profession {
+      font-size: clamp(1.1rem, 4vw, 1.8rem);
+      margin: 1rem 0 0.5rem;
+      color: #e0e6ed;
+      font-weight: 400;
+      letter-spacing: 2px;
+    }
+
+    .hero .first-rank {
+      font-size: clamp(1.2rem, 5vw, 2rem);
+      font-weight: 600;
+      background: linear-gradient(135deg, #b28a4b, #d4af37);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+
+    .hero .tagline {
+      font-size: clamp(1.1rem, 4vw, 1.5rem);
+      font-style: italic;
+      color: #d4af37;
+      background: rgba(0,0,0,0.5);
+      display: inline-block;
+      padding: 0.5rem 1.5rem;
+      border-radius: 40px;
+      margin: 1.2rem 0 2rem;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(180, 140, 80, 0.4);
+      transition: transform 0.3s;
+      width: auto;
+      max-width: 90%;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.9rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+      min-width: 160px;
+    }
+
+    .btn-gold {
+      background: #b28a4b;
+      color: #0a1220;
+      border: 2px solid #b28a4b;
+    }
+
+    .btn-gold:hover {
+      background: transparent;
+      color: #b28a4b;
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px rgba(180, 140, 80, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: white;
+      border: 2px solid #d4af37;
+    }
+
+    .btn-outline:hover {
+      background: #d4af37;
+      color: #0a1220;
+      border-color: #d4af37;
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px rgba(212, 175, 55, 0.25);
+    }
+
+    /* ===== ABOUT SECTION ===== */
+    .section {
+      padding: 4rem 1.2rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding: 6rem 2rem;
+      }
+    }
+
+    .about-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 850px) {
+      .about-container {
+        grid-template-columns: 1fr 2fr;
+        gap: 4rem;
+      }
+    }
+
+    .about-image {
+      position: relative;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 30px 40px -10px black;
+      border: 3px solid rgba(180, 140, 80, 0.5);
+      transition: transform 0.5s, box-shadow 0.5s;
+      max-width: 380px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .about-image:hover {
+      transform: scale(1.02) translateY(-5px);
+      box-shadow: 0 40px 50px -5px #b28a4b80;
+      border-color: #b28a4b;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: grayscale(0.3) brightness(0.9);
+      transition: filter 0.5s;
+    }
+
+    .about-image:hover img {
+      filter: grayscale(0) brightness(1.05);
+    }
+
+    .about-text h2 {
+      font-size: clamp(2rem, 6vw, 2.8rem);
+      color: white;
+      border-left: 8px solid #b28a4b;
+      padding-left: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text p {
+      font-size: clamp(1rem, 3vw, 1.25rem);
+      margin-bottom: 1.5rem;
+      color: #d3dae3;
+      line-height: 1.8;
+    }
+
+    .about-text strong {
+      color: #d4af37;
+      font-weight: 600;
+    }
+
+    /* stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    @media (min-width: 480px) {
+      .stats-grid {
+        gap: 1.5rem;
+      }
+    }
+
+    @media (min-width: 650px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-item {
+      background: #0a1a2f;
+      padding: 1.5rem 0.5rem;
+      text-align: center;
+      border-radius: 24px;
+      border: 1px solid #2e3b4e;
+      transition: 0.3s;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    }
+
+    .stat-item:hover {
+      transform: translateY(-5px);
+      border-color: #b28a4b;
+      box-shadow: 0 20px 30px #b28a4b40;
+    }
+
+    .stat-number {
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      font-weight: 800;
+      color: #d4af37;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #aab9cf;
+    }
+
+    @media (min-width: 768px) {
+      .stat-label {
+        font-size: 1rem;
+        letter-spacing: 2px;
+      }
+    }
+
+    /* ===== SERVICES ===== */
+    .services {
+      background: #0a1a2f;
+      border-radius: 40px 40px 0 0;
+      margin-top: 1rem;
+      box-shadow: inset 0 8px 20px rgba(0,0,0,0.6);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 6vw, 2.8rem);
+      text-align: center;
+      margin-bottom: 2.5rem;
+      color: white;
+    }
+
+    .section-title span {
+      color: #d4af37;
+      border-bottom: 3px solid #b28a4b;
+      padding-bottom: 8px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 480px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 992px) {
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+      }
+    }
+
+    .service-card {
+      background: #0e1623;
+      padding: 2rem 1.2rem;
+      border-radius: 30px;
+      text-align: center;
+      border: 1px solid #2f3b4b;
+      transition: all 0.4s;
+      box-shadow: 0 15px 25px -10px black;
+    }
+
+    .service-card:hover {
+      border-color: #b28a4b;
+      transform: translateY(-8px) scale(1.02);
+      background: #101e30;
+      box-shadow: 0 30px 40px -10px #b28a4b80;
+    }
+
+    .service-card i {
+      font-size: 2.8rem;
+      color: #d4af37;
+      margin-bottom: 1rem;
+      transition: transform 0.3s;
+    }
+
+    .service-card:hover i {
+      transform: rotate(5deg) scale(1.1);
+    }
+
+    .service-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-card p {
+      font-size: 0.95rem;
+      color: #b0bed5;
+    }
+
+    @media (min-width: 768px) {
+      .service-card h3 {
+        font-size: 1.5rem;
+      }
+      .service-card i {
+        font-size: 3.2rem;
+      }
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      background: #0a1a2f;
+      border-radius: 30px;
+      padding: 1.8rem;
+      border: 1px solid #2f3b4b;
+    }
+
+    @media (min-width: 800px) {
+      .contact-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        padding: 3rem;
+      }
+    }
+
+    .contact-info h3 {
+      font-size: 1.8rem;
+      color: #d4af37;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-info p {
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .contact-info i {
+      width: 30px;
+      color: #b28a4b;
+      font-size: 1.3rem;
+    }
+
+    .contact-info .telegram-link {
+      color: #d4af37;
+      text-decoration: none;
+      border-bottom: 1px dashed #b28a4b;
+    }
+
+    .contact-info .telegram-link:hover {
+      color: #b28a4b;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      background: #121d2c;
+      border: 1px solid #354357;
+      border-radius: 50px;
+      font-size: 1rem;
+      color: white;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    textarea {
+      border-radius: 30px;
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #b28a4b;
+      box-shadow: 0 0 0 3px #b28a4b40;
+    }
+
+    .btn-submit {
+      background: #b28a4b;
+      color: #0a1220;
+      font-weight: 700;
+      border: none;
+      width: 100%;
+      padding: 1rem;
+      border-radius: 60px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: 0.3s;
+      border: 2px solid #b28a4b;
+    }
+
+    .btn-submit:hover {
+      background: transparent;
+      color: #b28a4b;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #03070e;
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 2px solid #b28a4b40;
+      font-size: 0.95rem;
+      color: #a5b3c7;
+    }
+
+    .footer span {
+      color: #d4af37;
+    }
+
+    /* Mobil menu (oddiy) */
+    .nav-links {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      z-index: 99;
+      display: flex;
+      gap: 15px;
+      background: rgba(10, 26, 47, 0.9);
+      backdrop-filter: blur(12px);
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      border: 1px solid #b28a4b80;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      max-width: 90%;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: #d4af37;
+    }
+
+    @media (max-width: 480px) {
+      .nav-links {
+        top: 10px;
+        right: 10px;
+        padding: 0.4rem 0.8rem;
+        gap: 8px;
+      }
+      .nav-links a {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* Telegram va telefon uchun maxsus */
+    .contact-info .contact-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 0.8rem;
+    }
+
+    .contact-info .contact-row i {
+      min-width: 30px;
+    }
+
+    .telegram-badge {
+      background: #1d2b3f;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      display: inline-block;
+      margin-top: 0.5rem;
+      border: 1px solid #b28a4b;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Mobilga mos navigatsiya -->
+  <div class="nav-links">
+    <a href="#home">Bosh</a>
+    <a href="#about">Men haqimda</a>
+    <a href="#services">Xizmatlar</a>
+    <a href="#contact">Bog‘lanish</a>
+  </div>
+
+  <!-- HOME / HEADER -->
+  <header id="home" class="hero">
+    <div class="hero-content">
+      <div class="first-rank">✨ Birinchi darajali yurist ✨</div>
+      <h1><span>Jumaniyozov Sardor</span> Abdunabi o‘g‘li</h1>
+      <div class="profession"><i class="fas fa-gavel gold"></i> Professional Advokat <i class="fas fa-scale-balanced gold"></i></div>
+      <div class="tagline">“Adolat yo‘lida professional huquqiy himoya.”</div>
+      <div class="btn-group">
+        <a href="#contact" class="btn btn-gold">Bog‘lanish</a>
+        <a href="#services" class="btn btn-outline">Xizmatlar</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="section">
+    <div class="about-container">
+      <div class="about-image">
+        <!-- rasm: images/sardor.jpg (mavjud deb hisoblaymiz) -->
+        <img src="images/sardor.jpg" alt="Advokat Jumaniyozov Sardor" onerror="this.src='https://placehold.co/600x800/0a1a2f/b28a4b?text=Sardor+J'">
+      </div>
+      <div class="about-text">
+        <h2>Men haqimda</h2>
+        <p><strong>Jumaniyozov Sardor Abdunabi o‘g‘li</strong> — tajribali va professional advokat. U <strong>2020 yilda IIV Akademiyasini tamomlagan</strong>. Advokatlik faoliyati davomida <strong>200 dan ortiq sud ishlarida muvaffaqiyatli g‘alaba qozongan</strong>. Uning asosiy maqsadi — mijozlarning huquqlarini qonun doirasida ishonchli himoya qilish va adolatni ta'minlash.</p>
+        
+        <!-- Statistika bo'limi -->
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-number">200+</div>
+            <div class="stat-label">Yutilgan ishlar</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">5+</div>
+            <div class="stat-label">yil tajriba</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">100+</div>
+            <div class="stat-label">mijozlar</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Professional</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section services">
+    <h2 class="section-title"><span>Xizmatlar</span></h2>
+    <div class="services-grid">
+      <div class="service-card"><i class="fas fa-gavel"></i><h3>Jinoyat ishlari</h3><p>Professional himoya</p></div>
+      <div class="service-card"><i class="fas fa-file-contract"></i><h3>Fuqarolik ishlari</h3><p>Da'vo va nizolar</p></div>
+      <div class="service-card"><i class="fas fa-building"></i><h3>Sudda vakillik</h3><p>Ishonchli vakil</p></div>
+      <div class="service-card"><i class="fas fa-comments"></i><h3>Huquqiy maslahat</h3><p>Bepul dastlabki maslahat</p></div>
+      <div class="service-card"><i class="fas fa-pen-signature"></i><h3>Shartnomalar tuzish</h3><p>Yuridik jihatdan mustahkam</p></div>
+      <div class="service-card"><i class="fas fa-file-lines"></i><h3>Huquqiy hujjatlar</h3><p>Arizalar, shikoyatlar</p></div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="section">
+    <h2 class="section-title"><span>Bog‘lanish</span></h2>
+    <div class="contact-container">
+      <div class="contact-info">
+        <h3><i class="fas fa-phone-alt bronze"></i> Aloqa</h3>
+        <div class="contact-row">
+          <i class="fas fa-map-pin bronze"></i> <span>Termiz, Binafsha ko'chasi, 16 uy</span>
+        </div>
+        <div class="contact-row">
+          <i class="fas fa-phone bronze"></i> <span>+998 91 911 91 11</span>
+        </div>
+        <div class="contact-row">
+          <i class="fab fa-telegram bronze"></i>
+          <span>Telegram: <a href="https://t.me/+998919119111" class="telegram-link" target="_blank">@sardor_advokat</a> (xuddi shu raqam)</span>
+        </div>
+        <div class="contact-row">
+          <i class="fas fa-envelope bronze"></i> <span>sardor.advokat@mail.uz</span>
+        </div>
+        <div class="contact-row">
+          <i class="fas fa-clock bronze"></i> <span>Dush – Jum: 09:00 – 18:00</span>
+        </div>
+        <div class="telegram-badge">
+          <i class="fab fa-telegram gold"></i> Telegram: +998 91 911 91 11
+        </div>
+        <div style="margin-top: 2rem; font-style: italic; color: #b28a4b;">Huquqiy yordam doim yoningizda.</div>
+      </div>
+
+      <!-- KONTAKT FORMA -->
+      <div class="contact-form">
+        <form id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <input type="text" id="name" placeholder="Ismingiz" required>
+          </div>
+          <div class="form-group">
+            <input type="tel" id="phone" placeholder="Telefon raqamingiz" required>
+          </div>
+          <div class="form-group">
+            <textarea id="message" placeholder="Xabaringiz..." required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Yuborish <i class="fas fa-paper-plane"></i></button>
+          <p id="form-feedback" style="margin-top: 1rem; color: #d4af37; font-weight: 500;"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2026 Jumaniyozov Sardor Abdunabi o‘g‘li — Professional Advokat Portfolio</p>
+    <p style="margin-top: 0.5rem; font-size: 0.9rem; color: #6e7f9a;">Barcha huquqlar himoyalangan. <span>Adolat sari</span></p>
+  </footer>
+
+  <!-- JavaScript (script.js) -->
+  <script>
+    // SCRIPT.JS — mobilga mos, forma ishlovchisi va yumshoq animatsiyalar
+    function handleSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const feedback = document.getElementById('form-feedback');
+
+      if (!name || !phone || !message) {
+        feedback.style.color = '#c96a5a';
+        feedback.textContent = 'Iltimos, barcha maydonlarni to‘ldiring.';
+        return;
+      }
+
+      // telefon raqam oddiy tekshiruv
+      if (!/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,}$/im.test(phone) && phone.length < 9) {
+        feedback.style.color = '#c96a5a';
+        feedback.textContent = 'Telefon raqam noto‘g‘ri formatda.';
+        return;
+      }
+
+      feedback.style.color = '#d4af37';
+      feedback.textContent = `Rahmat, ${name}! Xabaringiz qabul qilindi. Tez orada bog‘lanamiz.`;
+
+      // tozalash
+      document.getElementById('contactForm').reset();
+
+      setTimeout(() => {
+        feedback.textContent = '';
+      }, 5000);
+    }
+
+    window.addEventListener('load', () => {
+      console.log('Advokat portfolio sayti mobil versiya yuklandi.');
+      const img = document.querySelector('.about-image img');
+      if (img.complete && img.naturalHeight !== 0) {
+        console.log('✅ Rasm yuklandi: images/sardor.jpg');
+      } else {
+        console.warn("⚠️ Rasm 'images/sardor.jpg' topilmadi, placeholder ishlatilmoqda.");
+      }
+    });
+
+    // Mobilda navigatsiya yopilishi (oddiy)
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          targetElement.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
